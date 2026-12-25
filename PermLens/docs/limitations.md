@@ -1,0 +1,9 @@
+# Known limitations
+
+- Linux runtime validation remains pending. The Windows doctor command checks API availability only. Native support requires trustworthy procfs and directory descriptor support.
+- Traversal is sequential in filesystem enumeration order. This avoids sorting a huge directory in memory. Output order, timestamps and changing metadata may differ between runs. Counts include filtered and excluded visits in the traversal budget. Depth bounds directories, not kernel lookup time.
+- Cooperative deadlines cannot interrupt blocked kernel calls, NSS, account database enumeration or terminal writes. NSS lists may be incomplete. Name caches hold up to 4096 lookups per process. Per-object streaming does not bound the size of account databases.
+- Access is a single-bit observation relative to a parent handle. Missing runtime support, changed metadata and incompatible filesystem credentials produce unknown. MAC policies, namespace mappings, remote permissions and capability scope are not evaluated. No assumption that root bypasses all checks.
+- The basic class remains illustrative if ACLs are present. Experimental extended mode adds up to four xattr lookups and a statx call per object. Only Linux POSIX ACL v2 is decoded. Unrecognized layouts, hidden attributes and missing support are uncertain. Capability bytes are raw evidence. Attribute masks may leave flags null. File labels and the process context do not determine policy. No full AppArmor or SELinux evaluator.
+- Entry decisions use a reported parent when available. Filtered parents, explicit roots and unknown destination objects limit conclusions. Operations are prerequisite estimates, never mutation tests. Mount data is a snapshot and only selected options are retained.
+- Optional tooling, native CI, packaging frontend and release checks remain outstanding. See status.md.
